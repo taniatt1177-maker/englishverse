@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="EnglishVerse — вивчай англійську з нуля: слова, картки, вимова, уроки та тести.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>EnglishVerse — Англійська з нуля</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#263750;--text:#f4f7fb;--muted:#9eacc0;--accent:#8b9cff;--accent2:#b6c0ff;--green:#5ed6a0;--red:#ff7c88;--yellow:#ffd36e;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#26345a 0,transparent 34%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1120px;margin:auto;padding:20px 18px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#9ba8ff,#6d7be9);display:grid;place-items:center;font-size:23px;color:#101827;font-weight:900}
+h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.streak{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 13px;font-weight:700}
+h2{font-size:23px;margin:0 0 7px}.muted{color:var(--muted)}.small{font-size:13px}
+.hero{background:linear-gradient(120deg,#27375a,#1a2943 65%,#202d4d);border:1px solid #3b4a70;border-radius:26px;padding:23px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero:after{content:"Aa";position:absolute;right:20px;bottom:-25px;font-size:110px;font-weight:900;color:#ffffff0b}
+.hero p{color:#d1d9ec;max-width:570px;line-height:1.5;margin:8px 0 17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#0d1728a8;border:1px solid #ffffff18;border-radius:15px;padding:12px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:#b8c5dc}
+.progress{height:8px;background:#ffffff20;border-radius:10px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 15px;scrollbar-width:none}.nav button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:11px 15px;border-radius:13px;font-weight:650}.nav button.active{background:var(--accent);color:#101827;border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;color:var(--text);min-height:112px}.tile .emoji{font-size:25px}.tile b{display:block;margin:9px 0 4px}.tile span{color:var(--muted);font-size:12px}
+.primary{background:var(--accent);color:#101827;font-weight:800;padding:12px 17px;border-radius:13px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);font-weight:700;padding:11px 14px;border-radius:13px}.danger{color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.word-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.field{background:#0d1728;border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--text);min-width:0}.field::placeholder{color:#8190a8}
+.flash-wrap{max-width:610px;margin:14px auto}.flash{min-height:260px;background:linear-gradient(145deg,#26385c,#1a2943);border:1px solid #46577d;border-radius:25px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;box-shadow:0 16px 35px #0003;user-select:none}
+.flash .hint{font-size:12px;color:#bdc9e1;margin-bottom:17px}.flash .word{font-size:clamp(32px,7vw,48px);font-weight:850;letter-spacing:-1px}.flash .phonetic{color:#c5ceff;margin-top:10px}.flash .meaning{font-size:29px;font-weight:750}.flash .example{color:#d3dcef;margin-top:15px;font-size:14px}
+.counter{text-align:center;color:var(--muted);font-size:13px;margin:12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.option{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);text-align:left}.option.correct{border-color:var(--green);background:#174433}.option.wrong{border-color:var(--red);background:#4a2631}
+.wordlist{display:grid;gap:8px}.worditem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);padding:12px;border:1px solid var(--line);border-radius:13px}.worditem b{display:block}.worditem small{color:var(--muted)}
+.lesson{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0}.lesson h3{margin:0 0 8px}.lesson p{color:#c4cee0;line-height:1.5;margin:7px 0}
+.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e6ebff;color:#101827;padding:12px 17px;border-radius:13px;font-weight:700;box-shadow:0 8px 30px #0006;z-index:20;max-width:90%;text-align:center}
+footer{text-align:center;color:#72819a;font-size:11px;margin:30px 0 10px}
+@media(min-width:760px){.app{padding-top:28px}.hero{padding:30px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:430px){.app{padding:14px 12px 90px}.hero{padding:18px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:18px}.options{grid-template-columns:1fr 1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">A</div><div><h1>EnglishVerse</h1><div class="sub">Твоя англійська — крок за кроком</div></div></div><div class="streak">🔥 <span id="streak">0</span> дн.</div></header>
+<section class="hero">
+  <div class="small" style="color:#c5ceff;font-weight:800;letter-spacing:1px">WELCOME TO YOUR ENGLISH</div>
+  <h2>Привіт! Почнемо вивчати англійську 💜</h2>
+  <p>Вивчай слова за допомогою карток, слухай вимову, проходь короткі уроки та перевіряй себе тестами. Усе просто й поступово.</p>
+  <div class="row"><button class="primary" onclick="showTab('cards')">Почати навчання →</button><span class="small" style="color:#d1d9ec">Рівень: A0–A1</span></div>
+  <div class="stats"><div class="stat"><b id="knownStat">0</b><span>Знаю слів</span></div><div class="stat"><b id="xpStat">0</b><span>Мої XP</span></div><div class="stat"><b id="quizStat">0%</b><span>Результат тестів</span></div></div>
+  <div class="progress"><i id="mainProgress"></i></div>
+  <div class="small" style="margin-top:7px;color:#c2cde1" id="progressLabel">Твій прогрес з’явиться тут</div>
+</section>
+<nav class="nav">
+<button class="active" data-tab="home" onclick="showTab('home')">🏠 Головна</button>
+<button data-tab="cards" onclick="showTab('cards')">🃏 Картки</button>
+<button data-tab="words" onclick="showTab('words')">📚 Словник</button>
+<button data-tab="quiz" onclick="showTab('quiz')">✍️ Тест</button>
+<button data-tab="lessons" onclick="showTab('lessons')">🎓 Уроки</button>
+<button data-tab="mywords" onclick="showTab('mywords')">➕ Мої слова</button>
+</nav>
+<main>
+<section id="home" class="tab">
+ <div class="row"><div><h2>Що будемо вивчати?</h2><div class="muted small">Обери розділ і починай практикуватися</div></div></div>
+ <div class="grid" style="margin-top:14px">
+  <button class="tile" onclick="setCategory('Вітання');showTab('cards')"><div class="emoji">👋</div><b>Вітання</b><span>Hello, goodbye, please...</span></button>
+  <button class="tile" onclick="setCategory('Знайомство');showTab('cards')"><div class="emoji">🙋</div><b>Знайомство</b><span>Name, country, student...</span></button>
+  <button class="tile" onclick="setCategory('Час');showTab('cards')"><div class="emoji">🕒</div><b>Час і дати</b><span>Days, months, seasons...</span></button>
+  <button class="tile" onclick="setCategory('Сім’я');showTab('cards')"><div class="emoji">👨‍👩‍👧</div><b>Сім’я</b><span>Mother, father, sister...</span></button>
+  <button class="tile" onclick="setCategory('Їжа');showTab('cards')"><div class="emoji">🍎</div><b>Їжа</b><span>Food, drinks, fruit...</span></button>
+  <button class="tile" onclick="setCategory('Подорожі');showTab('cards')"><div class="emoji">✈️</div><b>Подорожі</b><span>Bus, hotel, ticket...</span></button>
+ </div>
+ <div class="panel" style="margin-top:15px"><div class="row"><div><b>🎯 Твоя ціль на сьогодні</b><div class="muted small">Вивчи 10 карток щодня</div></div><b id="todayCount">0 / 10</b></div><div class="progress"><i id="todayProgress"></i></div></div>
+</section>
+<section id="cards" class="tab hidden">
+ <div class="row"><div><h2>Картки слів</h2><div class="muted small">Натисни на картку, щоб побачити переклад</div></div><select class="field" id="cardCategory" onchange="resetCards()"><option>Усі категорії</option></select></div>
+ <div class="flash-wrap"><div class="flash" id="flashcard" onclick="flipCard()"><div class="hint">АНГЛІЙСЬКЕ СЛОВО · НАТИСНИ, ЩОБ ПЕРЕВЕРНУТИ</div><div class="word" id="cardWord">Hello</div><div class="phonetic" id="cardPhonetic">[хелóу]</div></div>
+ <div class="counter" id="cardCounter">1 / 20</div><div class="actions" style="justify-content:center"><button class="secondary" onclick="speakCurrent()">🔊 Прослухати</button><button class="secondary" onclick="previousCard()">← Назад</button><button class="primary" onclick="nextCard()">Далі →</button></div>
+ <div class="actions" style="justify-content:center"><button class="secondary" onclick="markKnown()">✓ Знаю це слово</button><button class="secondary" onclick="markAgain()">↻ Повторити</button></div></div>
+</section>
+<section id="words" class="tab hidden">
+ <div class="row"><div><h2>Мій словник</h2><div class="muted small">Шукай слова та слухай їх вимову</div></div><span class="small muted" id="wordCount"></span></div>
+ <div class="word-tools"><input class="field" id="wordSearch" placeholder="Пошук слова або перекладу..." oninput="renderWords()" style="flex:1"><select class="field" id="wordFilter" onchange="renderWords()"><option>Усі категорії</option></select></div>
+ <div class="wordlist" id="wordList"></div>
+</section>
+<section id="quiz" class="tab hidden">
+ <div class="row"><div><h2>Перевір себе</h2><div class="muted small">Обери правильний переклад слова</div></div><span class="streak" id="quizScore">0 / 10</span></div>
+ <div class="panel" style="margin-top:15px;text-align:center"><div class="muted small" id="quizProgress">Питання 1 із 10</div><div style="font-size:13px;color:#b9c5dc;margin-top:20px">ЩО ОЗНАЧАЄ</div><div style="font-size:36px;font-weight:850;margin:10px" id="quizQuestion">Apple</div><div class="options" id="quizOptions"></div><div id="quizFeedback" class="small" style="margin-top:14px;min-height:20px"></div><button class="primary hidden" id="nextQuestion" onclick="nextQuestion()" style="margin-top:12px">Наступне питання →</button></div>
+ <button class="secondary" onclick="startQuiz()">Почати тест заново</button>
+</section>
+<section id="lessons" class="tab hidden">
+ <h2>Мініуроки</h2><div class="muted small">Основи англійської простою мовою</div>
+ <div class="lesson"><h3>1. Знайомство — Introducing yourself</h3><p><b>My name is Tetiana.</b> — Мене звати Тетяна.</p><p><b>I am from Ukraine.</b> — Я з України.</p><p><b>I live in Lutsk.</b> — Я живу в Луцьку.</p><p><b>I am a student.</b> — Я студентка.</p><p><b>I study software engineering.</b> — Я вивчаю програмну інженерію.</p><button class="secondary" onclick="speak('My name is Tetiana. I am from Ukraine. I live in Lutsk. I am a student. I study software engineering.')">🔊 Прослухати приклади</button></div>
+ <div class="lesson"><h3>2. Дієслово To Be</h3><p><b>I am</b> — я є; <b>You are</b> — ти є; <b>He is</b> — він є; <b>She is</b> — вона є; <b>We are</b> — ми є; <b>They are</b> — вони є.</p><p>Приклад: <b>I am happy.</b> — Я щаслива.</p><p>Заперечення: <b>I am not tired.</b> — Я не втомлена.</p><p>Питання: <b>Are you a student?</b> — Ти студентка?</p></div>
+ <div class="lesson"><h3>3. Особові займенники</h3><p>I — я · You — ти/ви · He — він · She — вона · It — воно · We — ми · They — вони.</p></div>
+ <div class="lesson"><h3>4. Артиклі A та An</h3><p><b>a</b> ставимо перед приголосним звуком: a book — книжка.</p><p><b>an</b> ставимо перед голосним звуком: an apple — яблуко.</p></div>
+ <div class="lesson"><h3>5. Числа 1–10</h3><p>One — 1 · Two — 2 · Three — 3 · Four — 4 · Five — 5 · Six — 6 · Seven — 7 · Eight — 8 · Nine — 9 · Ten — 10.</p><button class="secondary" onclick="speak('One, two, three, four, five, six, seven, eight, nine, ten')">🔊 Прослухати числа</button></div>
+ <div class="lesson"><h3>6. Present Simple — теперішній простий час</h3><p>Використовуємо для звичок і регулярних дій.</p><p><b>I study English.</b> — Я вивчаю англійську.</p><p><b>She likes music.</b> — Їй подобається музика.</p><p>З he/she/it до дієслова зазвичай додаємо -s: likes, works, studies.</p></div>
+</section>
+<section id="mywords" class="tab hidden">
+ <h2>Додати власне слово</h2><div class="muted small">Створюй свої картки — вони збережуться на цьому пристрої</div>
+ <div class="panel" style="margin-top:15px"><label class="small muted">Англійське слово</label><input class="field" id="newEn" placeholder="Наприклад: beautiful" style="width:100%;margin:6px 0 12px"><label class="small muted">Переклад українською</label><input class="field" id="newUk" placeholder="Наприклад: красивий" style="width:100%;margin:6px 0 12px"><label class="small muted">Вимова українськими літерами (необов’язково)</label><input class="field" id="newPh" placeholder="Наприклад: б'ютіфул" style="width:100%;margin:6px 0 12px"><label class="small muted">Категорія</label><select class="field" id="newCat" style="width:100%;margin:6px 0 12px"><option>Мої слова</option><option>Вітання</option><option>Знайомство</option><option>Час</option><option>Сім’я</option><option>Їжа</option><option>Подорожі</option></select><button class="primary" onclick="addWord()">＋ Зберегти слово</button></div>
+ <div class="panel"><div class="row"><b>Мої додані слова</b><span class="muted small" id="customCount">0 слів</span></div><div class="wordlist" id="customList" style="margin-top:12px"></div></div>
+</section>
+</main>
+<footer>EnglishVerse · Навчайся щодня потроху 💜<br>Вимова відтворюється голосом, доступним у твоєму браузері.</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const initialWords = [
+['Hello','Привіт','хелóу','Вітання'],['Goodbye','До побачення','ґудбáй','Вітання'],['Please','Будь ласка','пліз','Вітання'],['Thank you','Дякую','сенк ю','Вітання'],['Sorry','Вибач','сóрі','Вітання'],['Good morning','Доброго ранку','ґуд мóрнінґ','Вітання'],['Good evening','Доброго вечора','ґуд íвнінґ','Вітання'],['Yes','Так','єс','Вітання'],['No','Ні','ноу','Вітання'],
+['Name','Ім’я','нейм','Знайомство'],['I','Я','ай','Знайомство'],['You','Ти / Ви','ю','Знайомство'],['Student','Студент / студентка','стьюдент','Знайомство'],['Teacher','Вчитель','тíчер','Знайомство'],['Friend','Друг','френд','Знайомство'],['Country','Країна','кáнтрі','Знайомство'],['Ukraine','Україна','юкрейн','Знайомство'],['Live','Жити','лів','Знайомство'],['Study','Навчатися','стáді','Знайомство'],
+['Monday','Понеділок','мáн-дей','Час'],['Tuesday','Вівторок','тьюз-дей','Час'],['Wednesday','Середа','уенз-дей','Час'],['Thursday','Четвер','серз-дей','Час'],['Friday','П’ятниця','фрáй-дей','Час'],['Saturday','Субота','сáтер-дей','Час'],['Sunday','Неділя','сáн-дей','Час'],
+['January','Січень','джéньюері','Час'],['February','Лютий','фéбруері','Час'],['March','Березень','марч','Час'],['April','Квітень','éйпріл','Час'],['May','Травень','мей','Час'],['June','Червень','джун','Час'],['July','Липень','джулáй','Час'],['August','Серпень','óґест','Час'],['September','Вересень','септéмбер','Час'],['October','Жовтень','октóубер','Час'],['November','Листопад','новéмбер','Час'],['December','Грудень','дисéмбер','Час'],
+['Spring','Весна','спрінґ','Час'],['Summer','Літо','сáмер','Час'],['Autumn','Осінь','óтем','Час'],['Winter','Зима','уíнтер','Час'],
+['Mother','Мама','мáзер','Сім’я'],['Father','Тато','фáзер','Сім’я'],['Sister','Сестра','сíстер','Сім’я'],['Brother','Брат','брáзер','Сім’я'],['Family','Сім’я','фéмілі','Сім’я'],['Parents','Батьки','пéрентс','Сім’я'],
+['Apple','Яблуко','éпл','Їжа'],['Banana','Банан','бенáна','Їжа'],['Bread','Хліб','бред','Їжа'],['Water','Вода','уóтер','Їжа'],['Milk','Молоко','мілк','Їжа'],['Tea','Чай','ті','Їжа'],['Coffee','Кава','кóфі','Їжа'],['Pizza','Піца','пíца','Їжа'],['Fruit','Фрукти','фрут','Їжа'],['Food','Їжа','фуд','Їжа'],
+['Bus','Автобус','бас','Подорожі'],['Train','Потяг','трейн','Подорожі'],['Car','Автомобіль','кар','Подорожі'],['Ticket','Квиток','тíкет','Подорожі'],['Hotel','Готель','хоутéл','Подорожі'],['Airport','Аеропорт','éрпорт','Подорожі'],['Map','Карта','меп','Подорожі'],['Travel','Подорожувати','трéвел','Подорожі'],['City','Місто','сíті','Подорожі'],['Street','Вулиця','стріт','Подорожі']
+];
+let customWords = JSON.parse(localStorage.getItem('ev_custom')||'[]');
+let known = JSON.parse(localStorage.getItem('ev_known')||'[]');
+let xp = Number(localStorage.getItem('ev_xp')||0);
+let daily = JSON.parse(localStorage.getItem('ev_daily')||'{}');
+let streak = Number(localStorage.getItem('ev_streak')||0);
+let quizTotal = Number(localStorage.getItem('ev_quiz_total')||0), quizCorrect=Number(localStorage.getItem('ev_quiz_correct')||0);
+let words = [...initialWords.map((w,i)=>({id:'base'+i,en:w[0],uk:w[1],ph:w[2],cat:w[3]})),...customWords];
+let category='Усі категорії',deck=[],cardIndex=0,flipped=false,quizItems=[],qIndex=0,qScore=0,answered=false;
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem('ev_custom',JSON.stringify(customWords));localStorage.setItem('ev_known',JSON.stringify(known));localStorage.setItem('ev_xp',xp);localStorage.setItem('ev_daily',JSON.stringify(daily));localStorage.setItem('ev_streak',streak);localStorage.setItem('ev_quiz_total',quizTotal);localStorage.setItem('ev_quiz_correct',quizCorrect);words=[...initialWords.map((w,i)=>({id:'base'+i,en:w[0],uk:w[1],ph:w[2],cat:w[3]})),...customWords];updateStats()}
+function updateStats(){let count=daily[today()]||0;$('knownStat').textContent=known.length;$('xpStat').textContent=xp;$('quizStat').textContent=quizTotal?Math.round(quizCorrect/quizTotal*100)+'%':'0%';$('streak').textContent=streak;$('mainProgress').style.width=Math.min(100,known.length/words.length*100)+'%';$('progressLabel').textContent=`Вивчено ${known.length} із ${words.length} слів`;$('todayCount').textContent=`${count} / 10`;$('todayProgress').style.width=Math.min(100,count*10)+'%';}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2100)}
+function showTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='words')renderWords();if(tab==='mywords')renderCustom();if(tab==='cards')renderCard()}
+function speak(text){if(!('speechSynthesis'in window)){toast('Озвучення не підтримується цим браузером');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
+function fillCategories(){let cats=['Усі категорії',...new Set(words.map(w=>w.cat))];['cardCategory','wordFilter'].forEach(id=>$(id).innerHTML=cats.map(c=>`<option>${c}</option>`).join(''))}
+function setCategory(c){category=c;$('cardCategory').value=c;resetCards()}
+function resetCards(){category=$('cardCategory').value;deck=words.filter(w=>category==='Усі категорії'||w.cat===category);cardIndex=0;flipped=false;renderCard()}
+function renderCard(){if(!deck.length)deck=words;let w=deck[cardIndex%deck.length];if(!w)return;$('flashcard').innerHTML=flipped?`<div class="hint">ПЕРЕКЛАД УКРАЇНСЬКОЮ</div><div class="meaning">${w.uk}</div><div class="phonetic">${w.en}</div><div class="example">${w.ph?'Вимова: '+w.ph:''}</div>`:`<div class="hint">АНГЛІЙСЬКЕ СЛОВО · НАТИСНИ, ЩОБ ПЕРЕВЕРНУТИ</div><div class="word">${w.en}</div><div class="phonetic">[${w.ph||'слухай вимову'}]</div><div class="example">${w.cat}</div>`;$('cardCounter').textContent=`${cardIndex+1} / ${deck.length}`;}
+function flipCard(){flipped=!flipped;renderCard()}
+function nextCard(){cardIndex=(cardIndex+1)%deck.length;flipped=false;renderCard()}
+function previousCard(){cardIndex=(cardIndex-1+deck.length)%deck.length;flipped=false;renderCard()}
+function currentCard(){return deck[cardIndex%deck.length]}
+function speakCurrent(){speak(currentCard().en)}
+function markKnown(){let id=currentCard().id;if(!known.includes(id)){known.push(id);xp+=5;let d=today();daily[d]=(daily[d]||0)+1;let yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(!daily[yesterday]&&streak===0)streak=1;else if(daily[yesterday]&&d!==yesterday)streak++;save();toast('+5 XP! Слово додано до вивчених')}else toast('Це слово вже позначене як вивчене');nextCard()}
+function markAgain(){toast('Добре! Повторимо це слово ще раз');nextCard()}
+function renderWords(){let q=$('wordSearch').value.toLowerCase(),f=$('wordFilter').value;let list=words.filter(w=>(f==='Усі категорії'||w.cat===f)&&(`${w.en} ${w.uk}`.toLowerCase().includes(q)));$('wordCount').textContent=list.length+' слів';$('wordList').innerHTML=list.map(w=>`<div class="worditem"><div><b>${w.en} — ${w.uk}</b><small>${w.ph?'['+w.ph+'] · ':''}${w.cat}</small></div><button class="secondary" onclick="speak('${w.en.replace(/'/g,"\\'")}')">🔊</button></div>`).join('')||'<div class="muted small">Нічого не знайдено</div>'}
+function addWord(){let en=$('newEn').value.trim(),uk=$('newUk').value.trim(),ph=$('newPh').value.trim(),cat=$('newCat').value;if(!en||!uk){toast('Заповни англійське слово та переклад');return}if(words.some(w=>w.en.toLowerCase()===en.toLowerCase())){toast('Таке слово вже є у словнику');return}customWords.push({id:'custom'+Date.now(),en,uk,ph,cat});save();fillCategories();$('newEn').value='';$('newUk').value='';$('newPh').value='';renderCustom();toast('Слово збережено!')}
+function renderCustom(){$('customCount').textContent=customWords.length+' слів';$('customList').innerHTML=customWords.map(w=>`<div class="worditem"><div><b>${w.en} — ${w.uk}</b><small>${w.cat}</small></div><button class="secondary danger" onclick="deleteWord('${w.id}')">Видалити</button></div>`).join('')||'<div class="muted small">Ти ще не додала власних слів.</div>'}
+function deleteWord(id){customWords=customWords.filter(w=>w.id!==id);known=known.filter(x=>x!==id);save();fillCategories();renderCustom()}
+function startQuiz(){quizItems=[...words].sort(()=>Math.random()-.5).slice(0,10);qIndex=0;qScore=0;answered=false;renderQuestion()}
+function renderQuestion(){if(qIndex>=quizItems.length){$('quizQuestion').textContent='Тест завершено! 🎉';$('quizOptions').innerHTML='';$('quizFeedback').textContent=`Твій результат: ${qScore} із ${quizItems.length}`;$('quizProgress').textContent='Молодець!';$('quizScore').textContent=`${qScore} / ${quizItems.length}`;$('nextQuestion').classList.add('hidden');quizTotal+=quizItems.length;quizCorrect+=qScore;xp+=qScore*3;save();return}answered=false;let w=quizItems[qIndex],opts=[w.uk];while(opts.length<4){let x=words[Math.floor(Math.random()*words.length)].uk;if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);$('quizQuestion').textContent=w.en;$('quizProgress').textContent=`Питання ${qIndex+1} із ${quizItems.length}`;$('quizScore').textContent=`${qScore} / ${quizItems.length}`;$('quizFeedback').textContent='';$('nextQuestion').classList.add('hidden');$('quizOptions').innerHTML=opts.map(o=>`<button class="option" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}','${w.uk.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+function answerQuiz(btn,choice,correct){if(answered)return;answered=true;document.querySelectorAll('.option').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});if(choice===correct){qScore++;btn.classList.add('correct');$('quizFeedback').textContent='Правильно! Молодець 🎉';$('quizFeedback').style.color='var(--green)'}else{btn.classList.add('wrong');$('quizFeedback').textContent='Правильна відповідь: '+correct;$('quizFeedback').style.color='var(--yellow)'}$('quizScore').textContent=`${qScore} / ${quizItems.length}`;$('nextQuestion').classList.remove('hidden')}
+function nextQuestion(){qIndex++;renderQuestion()}
+fillCategories();resetCards();startQuiz();updateStats();renderWords();renderCustom();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
